@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to your medicine management account." />
+  <meta name="theme-color" content="#f5f8f6" />
+  <title>Sign in — Medora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body data-page="auth">
+  <main class="app">
+    <div class="auth-page">
+      <section class="auth-story">
+        <a class="brand" href="index.html" aria-label="Medora home"><span class="brand-symbol">+</span><span class="brand-name">medora<span>.</span></span></a>
+        <div class="story-content">
+          <span class="story-label">MEDICINE MANAGEMENT, MADE SIMPLE</span>
+          <h1>Feel confident about every medicine.</h1>
+          <p>Keep current medicines and past records organized in one clear, easy-to-use place. Share a patient’s record with family using the patient account.</p>
+          <div class="story-points">
+            <div class="story-point"><span class="check-mark">✓</span>See current medicines and full medicine history</div>
+            <div class="story-point"><span class="check-mark">✓</span>Keep dosage, frequency, and schedules together</div>
+            <div class="story-point"><span class="check-mark">✓</span>Simple, readable screens designed for everyone</div>
+          </div>
+        </div>
+        <div class="auth-footer">A simpler way to keep medicine records together.</div>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-card">
+          <span class="eyebrow">WELCOME TO MEDORA</span>
+          <h2>Sign in to your account</h2>
+          <p class="auth-intro">Your medicine record is just a sign in away.</p>
+          <div class="auth-tabs">
+            <a class="auth-tab active" href="index.html" aria-current="page">Sign in</a>
+            <a class="auth-tab" href="register.html">Create account</a>
+          </div>
+          <form class="form" id="authForm" data-mode="login">
+            <label class="field">Username<input name="username" autocomplete="username" required placeholder="Enter your username" /></label>
+            <label class="field">Password
+              <span class="password-wrap">
+                <input name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" />
+                <button class="show-password" type="button" data-action="toggle-password">Show</button>
+              </span>
+            </label>
+            <p class="form-error" id="formError" role="alert"></p>
+            <button class="button button-primary button-wide" type="submit">Sign in</button>
+          </form>
+          <p class="demo-note"><strong>Try the demo</strong><br />Patient: <strong>maria</strong> / <strong>care123</strong><br />Admin: <strong>admin</strong> / <strong>admin123</strong></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+
+</html>

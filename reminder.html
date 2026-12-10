@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Review medicine schedules and daily reminders." />
+    <meta name="theme-color" content="#f5f8f6" />
+    <title>Medicine reminders — Medora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-page="reminders">
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="dashboard.html"><span class="brand-symbol">+</span><span class="brand-name">medora<span>.</span></span></a>
+        <p class="side-label" data-role-label="Patient">MY CARE</p>
+        <p class="side-label" data-role-label="Admin" hidden>ADMINISTRATION</p>
+        <nav class="side-nav" aria-label="Patient navigation" data-role-nav="Patient">
+          <a class="nav-link" href="dashboard.html" data-nav-page="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>My medicines</a>
+          <a class="nav-link" href="history.html" data-nav-page="history"><span class="nav-icon" aria-hidden="true">✚</span>Medicine history</a>
+          <a class="nav-link" href="reminders.html" data-nav-page="reminders"><span class="nav-icon" aria-hidden="true">◷</span>My reminders<span class="nav-count" id="patientReminderCount">0</span></a>
+        </nav>
+        <nav class="side-nav" aria-label="Administrator navigation" data-role-nav="Admin" hidden>
+          <a class="nav-link" href="admin-dashboard.html" data-nav-page="adminDashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
+          <a class="nav-link" href="patients.html" data-nav-page="patients"><span class="nav-icon" aria-hidden="true">♧</span>Patients</a>
+          <a class="nav-link" href="medicines.html" data-nav-page="medicines"><span class="nav-icon" aria-hidden="true">✚</span>All medicines</a>
+          <a class="nav-link" href="reminders.html" data-nav-page="reminders"><span class="nav-icon" aria-hidden="true">◷</span>Medicine reminders</a>
+        </nav>
+        <div class="side-spacer"></div>
+        <div class="privacy-card"><strong><span aria-hidden="true">◈</span> Your care, clearly organized</strong><p>Demo data is stored in this browser. Do not enter real medical or login information.</p></div>
+        <button class="account-button" type="button" data-action="logout" aria-label="Sign out"><span class="avatar" data-user-initials>?</span><span class="account-text"><strong data-user-name>Patient</strong><small data-user-role>Patient account</small></span><span class="logout">Sign out</span></button>
+      </aside>
+      <main class="main">
+        <header class="topbar"><button class="menu-toggle" type="button" aria-label="Open menu" data-action="menu">☰</button><div class="topbar-path"><span data-workspace-label>My care</span> / <strong>Medicine reminders</strong></div><div class="topbar-right"><label class="search-box"><span aria-hidden="true">⌕</span><input id="globalSearch" data-search-input type="search" placeholder="Search reminders..." aria-label="Search reminders" /></label><span class="today-date" data-today-date></span></div></header>
+        <section class="content">
+          <div class="page-heading" data-for-role="Patient"><div><span class="eyebrow">MEDICINE SCHEDULE</span><h1>My reminders</h1><p>Keep track of medicine schedules and mark a dose as taken.</p></div></div>
+          <div class="page-heading" data-for-role="Admin" hidden><div><span class="eyebrow">ADMINISTRATION</span><h1>Medicine reminders</h1><p>Review medicine schedules and patient reminder records.</p></div></div>
+          <section class="panel"><div class="panel-heading"><div><h2 data-for-role="Patient">Today’s medicine reminders</h2><h2 data-for-role="Admin" hidden>Scheduled medicine reminders</h2><p>Medicine schedules recorded for today.</p></div></div>
+            <div class="reminder-list" id="reminderList"></div>
+          </section>
+          <h2 class="section-title">Taken &amp; missed history</h2>
+          <section class="panel">
+            <div class="panel-heading">
+              <div><h2>Past medicine reminders</h2><p>Review reminders marked taken or missed.</p></div>
+              <div class="tab-row" role="group" aria-label="Filter reminder history">
+                <button class="filter-tab active" type="button" data-alarm-filter="all">All</button>
+                <button class="filter-tab" type="button" data-alarm-filter="Taken">Taken</button>
+                <button class="filter-tab" type="button" data-alarm-filter="Missed">Missed</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>DATE</th><th>TIME</th><th data-for-role="Admin" hidden>PATIENT</th><th>MEDICINE</th><th>STATUS</th></tr></thead>
+                <tbody id="reminderHistoryList"></tbody>
+              </table>
+            </div>
+          </section>
+          <div class="notice"><strong>Reminder note:</strong> A dose remains due for 30 minutes after its scheduled time. If it is not marked taken, it becomes missed; the status updates about once a minute while the app is open, or when it is opened again. This demo does not send notifications or replace medical advice.</div>
+        </section>
+        <footer class="footer">Medora Medicine Management · Front-end demo — not for medical decisions</footer>
+      </main>
+    </div>
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div id="modalRoot"></div>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage patient medicine records and medicine history." />
+    <meta name="theme-color" content="#f5f8f6" />
+    <title>All medicines — Medora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-page="medicines">
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="admin-dashboard.html"><span class="brand-symbol">+</span><span class="brand-name">medora<span>.</span></span></a>
+        <p class="side-label">ADMINISTRATION</p>
+        <nav class="side-nav" aria-label="Administrator navigation">
+          <a class="nav-link" href="admin-dashboard.html" data-nav-page="adminDashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
+          <a class="nav-link" href="patients.html" data-nav-page="patients"><span class="nav-icon" aria-hidden="true">♧</span>Patients</a>
+          <a class="nav-link" href="medicines.html" data-nav-page="medicines"><span class="nav-icon" aria-hidden="true">✚</span>All medicines</a>
+          <a class="nav-link" href="reminders.html" data-nav-page="reminders"><span class="nav-icon" aria-hidden="true">◷</span>Medicine reminders</a>
+        </nav>
+        <div class="side-spacer"></div>
+        <div class="privacy-card"><strong><span aria-hidden="true">◈</span> Your care, clearly organized</strong><p>Demo data is stored in this browser. Do not enter real medical or login information.</p></div>
+        <button class="account-button" type="button" data-action="logout" aria-label="Sign out"><span class="avatar" data-user-initials>?</span><span class="account-text"><strong data-user-name>Administrator</strong><small>Administrator</small></span><span class="logout">Sign out</span></button>
+      </aside>
+      <main class="main">
+        <header class="topbar"><button class="menu-toggle" type="button" aria-label="Open menu" data-action="menu">☰</button><div class="topbar-path">Admin workspace / <strong>All medicines</strong></div><div class="topbar-right"><label class="search-box"><span aria-hidden="true">⌕</span><input id="globalSearch" data-search-input type="search" placeholder="Search medicines..." aria-label="Search medicines" /></label><span class="today-date" data-today-date></span></div></header>
+        <section class="content">
+          <div class="page-heading"><div><span class="eyebrow">ADMINISTRATION</span><h1>Medicine records</h1><p>Add, update, and remove medicine records for patients.</p></div><button class="button button-primary" type="button" data-action="add-medicine">+ Add medicine</button></div>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>All medicine records</h2><p>Search by medicine name, medicine ID, or patient.</p></div><span class="tag"><span id="medicineCount">0</span>&nbsp;records</span></div>
+            <div class="table-wrap"><table><thead><tr><th>MEDICINE</th><th>PATIENT</th><th>FREQUENCY</th><th>SCHEDULE</th><th>DATES</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="medicineRows"></tbody></table></div>
+          </section>
+          <div class="notice"><strong>Medicine record fields:</strong> Patient, medicine ID, medicine name, dosage, frequency, start date, end date, dose times, and notes.</div>
+        </section>
+        <footer class="footer">Medora Medicine Management · Front-end demo — not for medical decisions</footer>
+      </main>
+    </div>
+    <div class="modal-backdrop" id="medicineModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="medicineModalTitle">
+        <header class="modal-header"><div><h2 id="medicineModalTitle">Add a medicine</h2><p>Enter the patient’s medicine record.</p></div><button class="close-button" type="button" aria-label="Close dialog" data-action="close-modal">×</button></header>
+        <form id="medicineForm" class="modal-form">
+          <label class="field">Patient account<select name="username" required><option value="">Select a patient</option></select></label>
+          <div class="form-row"><label class="field">Medicine name<input name="name" required placeholder="e.g. Medicine name" /></label><label class="field">Medicine ID<input name="id" readonly /></label></div>
+          <div class="form-row"><label class="field">Dosage<input name="dosage" required placeholder="e.g. 5 mg" /></label><label class="field">Frequency<select name="frequency"><option>Once daily</option><option>Twice daily</option><option>Three times daily</option><option>As needed</option></select></label></div>
+          <div class="form-row"><label class="field">Start date<input name="startDate" type="date" required /></label><label class="field">End date<input name="endDate" type="date" /></label></div>
+          <div class="form-row">
+            <label class="field" data-dose-field="1">Dose 1 time<input name="schedulingTime" type="time" required /></label>
+            <label class="field" data-dose-field="2" hidden>Dose 2 time<input name="secondSchedulingTime" type="time" /></label>
+          </div>
+          <div class="form-row"><label class="field" data-dose-field="3" hidden>Dose 3 time<input name="thirdSchedulingTime" type="time" /></label></div>
+          <label class="field">Additional notes<textarea name="instructions" placeholder="Optional instructions"></textarea></label>
+          <p class="form-error" id="medicineFormError" role="alert"></p>
+          <footer class="modal-actions"><button class="button" type="button" data-action="close-modal">Cancel</button><button class="button button-primary" type="submit">Add medicine</button></footer>
+        </form>
+      </section>
+    </div>
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
