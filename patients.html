@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Manage patient medicine records and medicine history." />
+    <meta name="description" content="Manage patient accounts and profile information." />
     <meta name="theme-color" content="#f5f8f6" />
-    <title>All medicines — Medora</title>
+    <title>Patients — Medora</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
-  <body data-page="medicines">
+  <body data-page="patients">
     <div class="shell">
       <aside class="sidebar" id="sidebar">
         <a class="brand" href="admin-dashboard.html"><span class="brand-symbol">+</span><span class="brand-name">medora<span>.</span></span></a>
@@ -28,34 +28,29 @@
         <button class="account-button" type="button" data-action="logout" aria-label="Sign out"><span class="avatar" data-user-initials>?</span><span class="account-text"><strong data-user-name>Administrator</strong><small>Administrator</small></span><span class="logout">Sign out</span></button>
       </aside>
       <main class="main">
-        <header class="topbar"><button class="menu-toggle" type="button" aria-label="Open menu" data-action="menu">☰</button><div class="topbar-path">Admin workspace / <strong>All medicines</strong></div><div class="topbar-right"><label class="search-box"><span aria-hidden="true">⌕</span><input id="globalSearch" data-search-input type="search" placeholder="Search medicines..." aria-label="Search medicines" /></label><span class="today-date" data-today-date></span></div></header>
+        <header class="topbar"><button class="menu-toggle" type="button" aria-label="Open menu" data-action="menu">☰</button><div class="topbar-path">Admin workspace / <strong>Patients</strong></div><div class="topbar-right"><label class="search-box"><span aria-hidden="true">⌕</span><input id="globalSearch" data-search-input type="search" placeholder="Search patients..." aria-label="Search patients" /></label><span class="today-date" data-today-date></span></div></header>
         <section class="content">
-          <div class="page-heading"><div><span class="eyebrow">ADMINISTRATION</span><h1>Medicine records</h1><p>Add, update, and remove medicine records for patients.</p></div><button class="button button-primary" type="button" data-action="add-medicine">+ Add medicine</button></div>
+          <div class="page-heading"><div><span class="eyebrow">ADMINISTRATION</span><h1>Patient accounts</h1><p>Manage patient profiles and their medicine records.</p></div><button class="button button-primary" type="button" data-action="add-user">+ Add patient</button></div>
           <section class="panel">
-            <div class="panel-heading"><div><h2>All medicine records</h2><p>Search by medicine name, medicine ID, or patient.</p></div><span class="tag"><span id="medicineCount">0</span>&nbsp;records</span></div>
-            <div class="table-wrap"><table><thead><tr><th>MEDICINE</th><th>PATIENT</th><th>FREQUENCY</th><th>SCHEDULE</th><th>DATES</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="medicineRows"></tbody></table></div>
+            <div class="panel-heading"><div><h2>Registered patients</h2><p>Family members use the patient’s account to view their record.</p></div><span class="tag"><span id="patientCount">0</span>&nbsp;patients</span></div>
+            <div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>AGE</th><th>CONTACT</th><th>DISEASE / CONDITION</th><th>ACTIONS</th></tr></thead><tbody id="patientRows"></tbody></table></div>
           </section>
-          <div class="notice"><strong>Medicine record fields:</strong> Patient, medicine ID, medicine name, dosage, frequency, start date, end date, dose times, and notes.</div>
+          <div class="notice"><strong>Roles:</strong> Patient accounts are created with the Patient role. Administrator accounts are separate and used to manage patient and medicine records.</div>
         </section>
         <footer class="footer">Medora Medicine Management · Front-end demo — not for medical decisions</footer>
       </main>
     </div>
-    <div class="modal-backdrop" id="medicineModal" hidden>
-      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="medicineModalTitle">
-        <header class="modal-header"><div><h2 id="medicineModalTitle">Add a medicine</h2><p>Enter the patient’s medicine record.</p></div><button class="close-button" type="button" aria-label="Close dialog" data-action="close-modal">×</button></header>
-        <form id="medicineForm" class="modal-form">
-          <label class="field">Patient account<select name="username" required><option value="">Select a patient</option></select></label>
-          <div class="form-row"><label class="field">Medicine name<input name="name" required placeholder="e.g. Medicine name" /></label><label class="field">Medicine ID<input name="id" readonly /></label></div>
-          <div class="form-row"><label class="field">Dosage<input name="dosage" required placeholder="e.g. 5 mg" /></label><label class="field">Frequency<select name="frequency"><option>Once daily</option><option>Twice daily</option><option>Three times daily</option><option>As needed</option></select></label></div>
-          <div class="form-row"><label class="field">Start date<input name="startDate" type="date" required /></label><label class="field">End date<input name="endDate" type="date" /></label></div>
-          <div class="form-row">
-            <label class="field" data-dose-field="1">Dose 1 time<input name="schedulingTime" type="time" required /></label>
-            <label class="field" data-dose-field="2" hidden>Dose 2 time<input name="secondSchedulingTime" type="time" /></label>
-          </div>
-          <div class="form-row"><label class="field" data-dose-field="3" hidden>Dose 3 time<input name="thirdSchedulingTime" type="time" /></label></div>
-          <label class="field">Additional notes<textarea name="instructions" placeholder="Optional instructions"></textarea></label>
-          <p class="form-error" id="medicineFormError" role="alert"></p>
-          <footer class="modal-actions"><button class="button" type="button" data-action="close-modal">Cancel</button><button class="button button-primary" type="submit">Add medicine</button></footer>
+    <div class="modal-backdrop" id="patientModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="patientModalTitle">
+        <header class="modal-header"><div><h2 id="patientModalTitle">Add a patient</h2><p>Create or update a patient profile.</p></div><button class="close-button" type="button" aria-label="Close dialog" data-action="close-modal">×</button></header>
+        <form id="patientForm" class="modal-form">
+          <div class="form-row"><label class="field">Full name<input name="name" required placeholder="Patient name" /></label><label class="field">Username<input name="username" required placeholder="Unique username" /></label></div>
+          <div class="form-row"><label class="field">Age<input name="age" type="number" min="1" max="120" placeholder="Age" /></label><label class="field">Contact<input name="contact" type="tel" placeholder="Phone number" /></label></div>
+          <label class="field">Email<input name="email" type="email" placeholder="patient@example.com" /></label>
+          <label class="field">Disease / condition<input name="disease" placeholder="Optional" /></label>
+          <label class="field" id="temporaryPasswordField">Temporary password<input name="password" type="password" minlength="6" placeholder="At least 6 characters" /></label>
+          <p class="form-error" id="patientFormError" role="alert"></p>
+          <footer class="modal-actions"><button class="button" type="button" data-action="close-modal">Cancel</button><button class="button button-primary" type="submit">Create patient</button></footer>
         </form>
       </section>
     </div>
